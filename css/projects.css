@@ -1,15 +1,6 @@
 /* Projects at Pancoran: a simple grid of cards. Shares the sky, header,
    and Back to city button with gbk.css. */
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .works {
   position: relative;
   z-index: 1;
@@ -43,7 +34,7 @@
 .project:nth-child(5) { animation-delay: 0.44s; }
 
 .project:hover,
-.project:has(.project-cover:hover) {
+.project:has(.project-main:hover) {
   transform: translateY(-3px);
   box-shadow:
     0 1px 2px rgba(38, 66, 96, 0.06),
@@ -56,15 +47,12 @@
   outline-offset: 3px;
 }
 
-.project-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-}
-
-.project-cover:focus-visible {
-  outline: none;
+.project-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
 .project-art {
@@ -137,8 +125,6 @@
 }
 
 .project-also {
-  position: relative;
-  z-index: 2;
   align-self: start;
   margin: 2px 8px 0;
   font-size: 14px;
@@ -188,7 +174,7 @@
   }
 
   .project:hover,
-  .project:has(.project-cover:hover) {
+  .project:has(.project-main:hover) {
     transform: none;
   }
 }

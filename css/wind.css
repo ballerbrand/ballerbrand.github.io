@@ -1,0 +1,168 @@
+/* The gust-of-wind page transition. See js/wind.js. */
+
+.wind {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wind.is-covering,
+.wind.is-covered,
+.wind.is-revealing,
+.arriving .wind {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.wind-sheet {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, #d9f0fc 0%, #f4fbff 100%);
+}
+
+.arriving .wind-sheet,
+.is-covered .wind-sheet {
+  opacity: 1;
+}
+
+.is-covering .wind-sheet {
+  animation: wind-sheet-in 0.55s 0.4s ease-in both;
+}
+
+.is-revealing .wind-sheet {
+  animation: wind-sheet-out 0.6s 0.1s ease-out both;
+}
+
+/* ----- clouds ----- */
+
+.wind-cloud {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 150vw;
+  height: 30vh;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translateX(-190vw);
+  box-shadow: 0 1.2vh 0 #e3f1fa;
+}
+
+.wind-cloud::before,
+.wind-cloud::after {
+  content: '';
+  position: absolute;
+  bottom: 35%;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.wind-cloud::before {
+  left: 16%;
+  width: 34vh;
+  height: 34vh;
+}
+
+.wind-cloud::after {
+  left: 52%;
+  width: 46vh;
+  height: 46vh;
+}
+
+.is-covering .wind-cloud {
+  animation: wind-cloud-in 0.85s var(--delay) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.is-covered .wind-cloud {
+  transform: translateX(0);
+}
+
+.is-revealing .wind-cloud {
+  animation: wind-cloud-out 0.95s var(--delay) cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+
+/* ----- streaks ----- */
+
+.wind-line {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: var(--width);
+  height: 4px;
+  border-radius: 4px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffffff 40%, #ffffff 70%, transparent);
+  filter: drop-shadow(0 0 3px rgba(74, 140, 196, 0.75));
+}
+
+.is-covering .wind-line,
+.is-revealing .wind-line {
+  animation: wind-line var(--speed) var(--delay) linear 2;
+}
+
+@keyframes wind-sheet-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wind-sheet-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wind-cloud-in {
+  from {
+    transform: translateX(-190vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wind-cloud-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(190vw);
+  }
+}
+
+@keyframes wind-line {
+  0% {
+    opacity: 0;
+    transform: translateX(-40vw);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(130vw);
+  }
+}
+
+/* People who ask for less motion get a plain, quick fade instead. */
+@media (prefers-reduced-motion: reduce) {
+  .wind-cloud,
+  .wind-line {
+    display: none;
+  }
+
+  .is-covering .wind-sheet {
+    animation: wind-sheet-in 0.2s linear both;
+  }
+
+  .is-revealing .wind-sheet {
+    animation: wind-sheet-out 0.2s linear both;
+  }
+}

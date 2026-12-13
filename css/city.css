@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  color: #26374a;
+  background: linear-gradient(180deg, #a9dcf7 0%, #cfeefc 52%, #eefaff 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+#city {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+#city:active {
+  cursor: grabbing;
+}
+
+body.ready #city {
+  opacity: 1;
+}
+
+/* ----- text over the scene ----- */
+
+.hud {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+}
+
+.hud-title {
+  top: 28px;
+  left: 32px;
+  pointer-events: none;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.85), 0 0 3px rgba(255, 255, 255, 0.7);
+}
+
+.hud-title h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.hud-title p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #4a6078;
+}
+
+.hud-links {
+  top: 28px;
+  right: 32px;
+  display: flex;
+  gap: 10px;
+}
+
+.hud-links a,
+.hud-links button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: #26374a;
+  text-decoration: none;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 18px rgba(38, 66, 96, 0.14);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.hud-links a:hover,
+.hud-links button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hud-links a:focus-visible,
+.hud-links button:focus-visible {
+  outline: 3px solid #2f74d6;
+  outline-offset: 2px;
+}
+
+.hud-hint {
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #3f556c;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+body.explored .hud-hint {
+  opacity: 0;
+}
+
+/* ----- landmark label ----- */
+
+#label {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  will-change: transform;
+}
+
+#label.show {
+  opacity: 1;
+}
+
+.label-card {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 16px 11px;
+  white-space: nowrap;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(38, 66, 96, 0.22);
+}
+
+.label-card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+
+.label-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.label-area {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5d7389;
+}
+
+.label-action {
+  margin-top: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  border-radius: 999px;
+  background: #2f74d6;
+}
+
+.label-action:empty {
+  display: none;
+}
+
+/* ----- loading and fallback messages ----- */
+
+.notice {
+  position: fixed;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-width: 80vw;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3f556c;
+}
+
+.notice a {
+  color: #1f5fbf;
+}
+
+.notice-failed {
+  display: none;
+}
+
+body.ready .notice-loading,
+body.failed .notice-loading {
+  display: none;
+}
+
+body.failed .notice-failed {
+  display: block;
+}
+
+body.failed .hud-hint,
+body.failed #motion {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hud-title {
+    top: 18px;
+    left: 18px;
+  }
+
+  .hud-title h1 {
+    font-size: 22px;
+  }
+
+  .hud-title p {
+    font-size: 12.5px;
+  }
+
+  .hud-links {
+    top: auto;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    justify-content: space-between;
+  }
+
+  .hud-hint {
+    display: none;
+  }
+}
+
+/* While flying into a landmark, the text over the scene steps aside. */
+.hud {
+  transition: opacity 0.4s ease;
+}
+
+body.leaving .hud {
+  opacity: 0;
+}

@@ -1,0 +1,351 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  color: #26374a;
+  background: linear-gradient(180deg, #a9dcf7 0%, #cfeefc 52%, #eefaff 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ----- drifting clouds behind everything ----- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-cloud {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 0.34);
+  border-radius: 999px;
+  background: #ffffff;
+  opacity: 0.9;
+  animation: drift var(--time) var(--start) linear infinite;
+}
+
+.sky-cloud::before,
+.sky-cloud::after {
+  content: '';
+  position: absolute;
+  bottom: 40%;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.sky-cloud::before {
+  left: 16%;
+  width: 36%;
+  height: 110%;
+}
+
+.sky-cloud::after {
+  left: 44%;
+  width: 44%;
+  height: 150%;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-25vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+
+/* The city in 3D, with the page's monument in the distance (js/backdrop.js).
+   It sits in front of the drifting clouds and fades in once it has been built. */
+.street {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.street.ready {
+  opacity: 1;
+}
+
+/* ----- header ----- */
+
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 32px 0;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.top p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a6078;
+}
+
+.pill {
+  flex: none;
+  display: inline-block;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #26374a;
+  text-decoration: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 18px rgba(38, 66, 96, 0.14);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.pill:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pill:focus-visible {
+  outline: 3px solid #2f74d6;
+  outline-offset: 2px;
+}
+
+.pill-blue {
+  color: #ffffff;
+  background: #2f74d6;
+}
+
+.pill-blue:hover {
+  background: #2465c2;
+}
+
+/* ----- courts and cards ----- */
+
+.grounds {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) auto minmax(220px, 320px);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 24px 32px 36px;
+}
+
+.lawn {
+  --court: min(58vh, 520px);
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 22px 64px;
+  border: 7px solid #efe6cf;
+  border-radius: 26px;
+  background: #9bd16a;
+  box-shadow: 0 16px 36px rgba(38, 66, 96, 0.2);
+}
+
+.court {
+  display: block;
+  height: var(--court);
+  width: auto;
+  border: 4px solid #efe6cf;
+  border-radius: 6px;
+}
+
+.tree {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #6cc763 0 38%, #4fb357 39% 100%);
+  box-shadow: 4px 5px 0 rgba(53, 110, 52, 0.28);
+}
+
+.card {
+  padding: 22px 22px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(38, 66, 96, 0.16);
+}
+
+.card h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.card p {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #44586d;
+}
+
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.facts div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f1f7fc;
+}
+
+.facts dt {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #5d7389;
+}
+
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ratings .pill {
+  flex: 1;
+  min-width: 110px;
+  text-align: center;
+}
+
+.card .pill {
+  box-shadow: none;
+}
+
+.pill-green {
+  color: #ffffff;
+  background: #2f9468;
+}
+
+.pill-green:hover {
+  background: #277d58;
+}
+
+.card-basketball {
+  border-top: 6px solid #e2574a;
+}
+
+.card-tennis {
+  border-top: 6px solid #2f9468;
+}
+
+/* Everything settles into place once the clouds clear. */
+.lawn,
+.card {
+  animation: settle 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.card-basketball {
+  animation-delay: 0.7s;
+}
+
+.card-tennis {
+  animation-delay: 0.85s;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .grounds {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .lawn {
+    --court: min(56vh, 480px);
+    grid-column: 1 / -1;
+    justify-self: center;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: 18px 18px 0;
+  }
+
+  .top h1 {
+    font-size: 23px;
+  }
+
+  .grounds {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .lawn {
+    --court: min(46vh, 60vw);
+    gap: 10px;
+    padding: 14px 34px;
+  }
+
+  .tree {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-cloud,
+  .lawn,
+  .card {
+    animation: none;
+  }
+
+  .street {
+    transition: none;
+  }
+}

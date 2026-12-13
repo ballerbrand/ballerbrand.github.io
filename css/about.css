@@ -1,0 +1,57 @@
+/* Text pages beside a landmark (the Experience page). Shares the sky, header and buttons with gbk.css. */
+
+body {
+  overflow-y: auto;
+}
+
+.about {
+  position: relative;
+  z-index: 1;
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  padding: 26px 28px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(38, 66, 96, 0.16);
+  animation: settle 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.panel p {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3b4f64;
+}
+
+.panel strong {
+  color: #26374a;
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding: 16px 14px 40px;
+  }
+
+  .panel {
+    padding: 20px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

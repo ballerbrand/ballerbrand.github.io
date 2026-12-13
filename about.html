@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About me · Ivan Widjanarko</title>
+  <meta name="description" content="Ivan Widjanarko's career walking deck: who he is, the road so far, what he brings, how he works, and how he ramps up on a new team." />
+  <link rel="stylesheet" href="css/wind.css" />
+  <link rel="stylesheet" href="css/gbk.css" />
+  <link rel="stylesheet" href="css/deck.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    // Arriving from the city: start behind the clouds, then let them blow away.
+    if (sessionStorage.getItem('wind')) {
+      sessionStorage.removeItem('wind');
+      document.documentElement.classList.add('arriving');
+    }
+  </script>
+  <noscript><style>.wind { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="sky-cloud" style="--top: 9%; --size: 150px; --time: 95s; --start: -20s"></span>
+    <span class="sky-cloud" style="--top: 30%; --size: 110px; --time: 120s; --start: -75s"></span>
+    <span class="sky-cloud" style="--top: 62%; --size: 170px; --time: 105s; --start: -50s"></span>
+    <span class="sky-cloud" style="--top: 84%; --size: 130px; --time: 135s; --start: -110s"></span>
+    <canvas class="street" id="street" data-landmark="selamat-datang" data-within=".city-window"></canvas>
+  </div>
+
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="tree" viewBox="0 0 20 26">
+      <rect x="8.8" y="14" width="2.4" height="11" rx="1.2" fill="#8a6a46" />
+      <circle cx="10" cy="10" r="8" fill="#5fb85a" />
+      <circle cx="7.4" cy="7.4" r="3.4" fill="#7fcd6e" />
+    </symbol>
+    <symbol id="house" viewBox="0 0 40 38">
+      <path d="M6 30V19l7-6 7 13v11z" fill="#f3ead6" />
+      <path d="M20 26l14-7v11l-14 7z" fill="#d8ccb2" />
+      <path d="M13 13l14-7 7 13-14 7z" fill="currentColor" />
+      <path d="M11 32.5v-5l3 1.5v5z" fill="#a98f6a" />
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <div>
+      <h1>About me</h1>
+      <p>Selamat Datang Monument · Bundaran HI</p>
+    </div>
+    <a class="pill" href="index.html" data-wind>Back to city</a>
+  </header>
+
+  <div class="deck-layout">
+    <aside class="rail" aria-label="Outline">
+      <p class="rail-title">Outline</p>
+      <ol class="outline">
+        <li><a href="#intro"><span class="num" aria-hidden="true"></span>Welcome</a></li>
+        <li><a href="#about-me"><span class="num">01</span>About me</a></li>
+        <li><a href="#experience"><span class="num">02</span>Experience</a></li>
+        <li><a href="#skills"><span class="num">03</span>Skills</a></li>
+        <li><a href="#values"><span class="num">04</span>Values</a></li>
+        <li><a href="#opportunities"><span class="num">05</span>Opportunities</a></li>
+        <li><a href="#ramp-up"><span class="num">06</span>How I ramp up</a></li>
+        <li><a href="#last-stop"><span class="num" aria-hidden="true"></span>Last stop</a></li>
+      </ol>
+
+      <div class="rail-docs">
+        <p class="rail-title">Documents &amp; links</p>
+        <a class="doc" href="assets/docs/Ivan-Widjanarko-Resume.docx" download>
+          <span class="doc-icon">CV</span><span>Resume<small>Word</small></span>
+        </a>
+        <a class="doc" href="assets/docs/Ivan-Widjanarko-Cover-Letter.docx" download>
+          <span class="doc-icon">CL</span><span>Cover letter<small>Word</small></span>
+        </a>
+        <a class="doc" href="https://www.linkedin.com/in/ivan-widjanarko/" target="_blank" rel="noopener">
+          <span class="doc-icon">in</span><span>LinkedIn<small>ivan-widjanarko</small></span>
+        </a>
+        <a class="doc" href="https://github.com/ballerbrand?tab=repositories" target="_blank" rel="noopener">
+          <span class="doc-icon">GH</span><span>GitHub<small>ballerbrand</small></span>
+        </a>
+      </div>
+
+      <p class="rail-hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> to flip through</p>
+    </aside>
+
+    <main class="stage">
+      <div class="slides">
+
+        <section class="slide slide-navy slide-cover" id="intro" aria-labelledby="intro-title">
+          <div class="cover-copy">
+            <p class="eyebrow">Career walking deck</p>
+            <h2 id="intro-title">Ivan Widjanarko</h2>
+            <span class="rule" aria-hidden="true"></span>
+            <p class="degree"><strong>Computer Science and Business Analytics</strong>Calvin University, graduated fall 2026</p>
+            <p class="tagline">Leveraging technology to optimize workflows and systems, one automation at a time</p>
+            <a class="start" href="#about-me">Start the walk <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="city-window" aria-hidden="true">
+            <span class="window-tag">Live from Bundaran HI</span>
+          </div>
+        </section>
+
+        <section class="slide" id="about-me" aria-labelledby="about-me-title">
+          <p class="eyebrow">01 / About me</p>
+          <h2 id="about-me-title">Ivan in a nutshell</h2>
+          <div class="nutshell">
+            <div class="bio">
+              <img class="portrait" src="assets/profile_pic.jpeg" alt="Ivan Widjanarko" width="768" height="1024" />
+              <p class="lead">I bring about <strong>two years</strong> of professional experience working in <strong>product, engineering, analytics and AI</strong>.</p>
+              <p>Starting college at 16 was a blessing. It gave me an early start, and I didn’t want to waste it. As the youngest in most rooms, I bring curiosity and don’t back down from challenges that help me grow.</p>
+            </div>
+            <div class="side">
+              <ul class="chips">
+                <li><span>Currently</span>Product Engineer @ Ally Logistics</li>
+                <li><span>Off the clock</span>Tennis &amp; basketball!</li>
+                <li><span>Ask me about</span><a href="index.html" data-wind>My 3D city portfolio</a></li>
+              </ul>
+              <div class="tile">
+                <h3>Strengths</h3>
+                <dl>
+                  <dt>I listen first</dt>
+                  <dd>Quick to gather problems and transform them into buildable features.</dd>
+                  <dt>Initiative and ambition</dt>
+                  <dd>Asking questions and knowing that there is always a problem to solve excites me.</dd>
+                  <dt>Curious &amp; love learning</dt>
+                  <dd>New tools and hard problems are how I learn and grow.</dd>
+                </dl>
+              </div>
+              <div class="tile">
+                <h3>Aspirations</h3>
+                <dl>
+                  <dt>Bridging gaps</dt>
+                  <dd>Empowering others and turning their ideas into clear, buildable developments.</dd>
+                  <dt>Ownership</dt>
+                  <dd>Lead products from end to end, able to provide impact in what I touch.</dd>
+                  <dt>Impact</dt>
+                  <dd>Leave a product, workspace, and community better than I found it.</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide" id="experience" aria-labelledby="experience-title">
+          <div class="slide-head">
+            <div>
+              <p class="eyebrow">02 / Experience</p>
+              <h2 id="experience-title">The road so far</h2>
+            </div>
+            <a class="monas-link" href="experience.html" data-wind>
+              <span>See Experience at Monas<small>Full roles, dates and skills</small></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="journey">
+            <div class="road" aria-hidden="true">
+              <svg class="road-svg" viewBox="0 0 1000 160" preserveAspectRatio="none">
+                <path class="road-edge" d="M0,120 C20.8,116.7 62.5,108.3 125,100 C187.5,91.7 291.7,71.3 375,70 C458.3,68.7 541.7,94 625,92 C708.3,90 812.5,65 875,58 C937.5,51 979.2,51.3 1000,50" />
+                <path class="road-top" d="M0,120 C20.8,116.7 62.5,108.3 125,100 C187.5,91.7 291.7,71.3 375,70 C458.3,68.7 541.7,94 625,92 C708.3,90 812.5,65 875,58 C937.5,51 979.2,51.3 1000,50" />
+                <path class="road-line" d="M0,120 C20.8,116.7 62.5,108.3 125,100 C187.5,91.7 291.7,71.3 375,70 C458.3,68.7 541.7,94 625,92 C708.3,90 812.5,65 875,58 C937.5,51 979.2,51.3 1000,50" />
+              </svg>
+              <svg class="prop" style="--x: 2%; --y: 34%"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 5%; --y: 46%; --s: 0.8"><use href="#tree" /></svg>
+              <svg class="prop house" style="--x: 21%; --y: 14%; color: #d9634f"><use href="#house" /></svg>
+              <svg class="prop" style="--x: 26%; --y: 30%; --s: 0.85"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 31%; --y: 84%; --s: 0.8"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 46%; --y: 10%"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 49.5%; --y: 18%; --s: 0.75"><use href="#tree" /></svg>
+              <svg class="prop house" style="--x: 64%; --y: 2%; color: #4f7fd6"><use href="#house" /></svg>
+              <svg class="prop" style="--x: 70%; --y: 12%; --s: 0.85"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 68%; --y: 78%; --s: 0.8"><use href="#tree" /></svg>
+              <svg class="prop house" style="--x: 78%; --y: 66%; color: #3d9a85"><use href="#house" /></svg>
+              <svg class="prop" style="--x: 94%; --y: 6%; --s: 0.8"><use href="#tree" /></svg>
+              <svg class="prop" style="--x: 97%; --y: 2%"><use href="#tree" /></svg>
+              <span class="stop" style="--x: 12.5%; --y: 62.5%; --tone: var(--blue)"></span>
+              <span class="stop" style="--x: 37.5%; --y: 43.75%; --tone: var(--amber)"></span>
+              <span class="stop" style="--x: 62.5%; --y: 57.5%; --tone: var(--red)"></span>
+              <span class="stop" style="--x: 87.5%; --y: 36.25%; --tone: var(--teal)"></span>
+            </div>
+            <ol class="stops">
+              <li style="--tone: var(--blue)">
+                <p class="role">AI &amp; ML Researcher</p>
+                <h3>TACC</h3>
+                <p>Built an AI &amp; ML model for the Texas Advanced Computing Center to classify images, detecting flipped vehicles and assessing damage as indicators of wind severity.</p>
+              </li>
+              <li style="--tone: var(--amber)">
+                <p class="role">Business Analyst</p>
+                <h3>Padnos</h3>
+                <p>Created a company-wide margin and forecasting calculator that surfaced <strong>$800K</strong> every year in potential savings.</p>
+              </li>
+              <li style="--tone: var(--red)">
+                <p class="role">Product Engineer</p>
+                <h3>Ally Logistics</h3>
+                <p>Spearheaded a proprietary AR &amp; AP application, eliminating manual document matching and rate auditing, saving <strong>500+ billing hours</strong> a year.</p>
+              </li>
+              <li style="--tone: var(--teal)">
+                <p class="role">Freelance Developer</p>
+                <h3>Schools &amp; SMB</h3>
+                <p>Building systems for schools and small businesses, including an LMS with payment tracking and automated messaging.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="slide" id="skills" aria-labelledby="skills-title">
+          <p class="eyebrow">03 / Skills</p>
+          <h2 id="skills-title">What I bring</h2>
+          <ol class="skill-list">
+            <li style="--tone: var(--blue)">
+              <span class="num">01</span>
+              <div><h3>Software Engineering</h3><p class="tools">HTML · CSS · JS · Node · Docker · AWS</p></div>
+              <p>Built enterprise applications end to end: gathered user requirements, shipped full-stack with Node, and deployed with Docker on AWS and Fly.io. Integrated other systems through APIs and EDI connections.</p>
+            </li>
+            <li style="--tone: var(--red)">
+              <span class="num">02</span>
+              <div><h3>QA &amp; Project Management</h3><p class="tools">Playwright · Linear · Parallel AI agents</p></div>
+              <p>Automated UI testing with Playwright and ran timelines in project tools like Linear. Used parallel AI agents like Firstmate to get feedback out fast and ship it, with teammates and engineers on GitHub.</p>
+            </li>
+            <li style="--tone: var(--teal)">
+              <span class="num">03</span>
+              <div><h3>Automation and AI</h3><p class="tools">OCR · Extraction · MCP</p></div>
+              <p>Worked hands-on with AI models like Jev and Extend for document classification. Built MCP layers so AI agents can reach our proprietary tools, like our TMS, and get data back in real time.</p>
+            </li>
+            <li style="--tone: var(--gold-ink)">
+              <span class="num">04</span>
+              <div><h3>Analytics</h3><p class="tools">Databricks · SQL · PostHog</p></div>
+              <p>Built data pipelines in Databricks: extracted raw data, cleaned and restructured it, and loaded it into tables for reporting. Rewrote SQL queries for speed, and tracked product usage in PostHog.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="slide" id="values" aria-labelledby="values-title">
+          <p class="eyebrow">04 / Values</p>
+          <h2 id="values-title">How I work</h2>
+          <div class="trio trio-values">
+            <article class="tile tile-top" style="--tone: var(--amber)">
+              <p class="mono">HU</p>
+              <h3>Hunger &amp; Urgency</h3>
+              <p>I look for what can be better and move on it without waiting to be told.</p>
+              <p class="kicker">How I stay hungry</p>
+              <ul>
+                <li>I know there’s always a problem worth solving</li>
+                <li>I question old habits and processes to find better ways</li>
+              </ul>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--amber)">
+              <p class="mono">ST</p>
+              <h3>Stewardship &amp; Teamwork</h3>
+              <p>I take ownership of every product I work on, and I work with my team to make each one better.</p>
+              <p class="kicker">How I steward and team up</p>
+              <ul>
+                <li>I treat every app and task I touch as mine to look after</li>
+                <li>I push for the best outcome and help teammates feel empowered</li>
+              </ul>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--amber)">
+              <p class="mono">LE</p>
+              <h3>Learning &amp; Enthusiasm</h3>
+              <p>I keep up as tools change and get excited by every chance to grow.</p>
+              <p class="kicker">How I keep learning</p>
+              <ul>
+                <li>I learn to use new technologies as they arrive</li>
+                <li>I subscribe to tech newsletters to stay current</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="opportunities" aria-labelledby="opportunities-title">
+          <p class="eyebrow">05 / Opportunities</p>
+          <h2 id="opportunities-title">Where I’m still building</h2>
+          <div class="trio">
+            <article class="tile tile-top" style="--tone: var(--blue)">
+              <p class="label">Growth area 01</p>
+              <h3>Optimizing AR &amp; AP</h3>
+              <p>In logistics, you can’t bill a customer until the right documents are in, but AP still has to be paid first. That strains cash flow, and I want to learn how companies solve it.</p>
+              <div class="plan">
+                <p class="kicker">My plan</p>
+                <p>Shadow the finance team, learn today’s process and pain points, then build fixes.</p>
+              </div>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--red)">
+              <p class="label">Growth area 02</p>
+              <h3>AI in SWE and project management</h3>
+              <p>AI is changing how software and products get built. I want to keep exploring it and learn where AI should take the manual work and where a person should stay in charge.</p>
+              <div class="plan">
+                <p class="kicker">My plan</p>
+                <p>Look into getting certified in AI &amp; PM. Keep testing new AI workflows on my own projects.</p>
+              </div>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--teal)">
+              <p class="label">Growth area 03</p>
+              <h3>Raising my hand where needed</h3>
+              <p>I like taking on challenges myself, and sometimes I wait too long to ask for help. Everyone is still learning, and you miss every shot you don’t take.</p>
+              <div class="plan">
+                <p class="kicker">My plan</p>
+                <p>Work on shared projects so asking becomes a habit, and ask for feedback early.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="ramp-up" aria-labelledby="ramp-up-title">
+          <p class="eyebrow">06 / How I ramp up</p>
+          <h2 id="ramp-up-title">How I ramp up on any team</h2>
+          <p class="subtitle">A 30-60-90 rhythm I follow in every role, and what it has looked like in my work.</p>
+          <div class="trio">
+            <article class="tile tile-top" style="--tone: var(--blue)">
+              <p class="label">Days 1–30</p>
+              <h3>Learn</h3>
+              <ul>
+                <li>Shadow the team and ask what the main problems are today</li>
+                <li>List every issue that surfaces</li>
+                <li>Match the list to the team roadmap</li>
+                <li>Recommend a plan for each, grouping similar problems to shrink the problem space</li>
+              </ul>
+              <div class="plan">
+                <p class="kicker">How it showed up at work</p>
+                <p><strong>I catalogued 33 invoicing exception types to see where billing broke down.</strong></p>
+              </div>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--amber)">
+              <p class="label">Days 31–60</p>
+              <h3>Contribute</h3>
+              <ul>
+                <li>Pick the most important problem and solve for it</li>
+                <li>Plan what it takes to build it well</li>
+                <li>Write a rollout plan and start the project</li>
+                <li>Get feedback early</li>
+              </ul>
+              <div class="plan">
+                <p class="kicker">How it showed up at work</p>
+                <p><strong>I built an app that classifies documents, reads them and matches them to loads.</strong></p>
+              </div>
+            </article>
+            <article class="tile tile-top" style="--tone: var(--teal)">
+              <p class="label">Days 61–90</p>
+              <h3>Own</h3>
+              <ul>
+                <li>Own the project and keep building features</li>
+                <li>Look back at the first list and recommendations</li>
+                <li>Check what already exists that could solve new problems</li>
+                <li>Rinse and repeat</li>
+              </ul>
+              <div class="plan">
+                <p class="kicker">How it showed up at work</p>
+                <p><strong>I kept building the AR &amp; AP app, repeating the loop: solve an issue, add features, and slowly clear the earlier list.</strong></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide slide-navy slide-cover" id="last-stop" aria-labelledby="last-stop-title">
+          <div class="cover-copy">
+            <p class="eyebrow" id="last-stop-title">Last stop</p>
+            <blockquote class="quote">
+              <p>“Making a choice that is 1 percent better or 1 percent worse seems insignificant in the moment, but over the span of moments that make up a lifetime these choices determine the difference between who you are and who you could be.”</p>
+              <footer>James Clear</footer>
+            </blockquote>
+            <ul class="contact">
+              <li><a href="mailto:ivan.widjanarko13@gmail.com">ivan.widjanarko13@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/ivan-widjanarko/" target="_blank" rel="noopener">linkedin.com/in/ivan-widjanarko</a></li>
+              <li><a href="https://github.com/ballerbrand?tab=repositories" target="_blank" rel="noopener">github.com/ballerbrand</a></li>
+            </ul>
+            <div class="downloads">
+              <a class="start" href="assets/docs/Ivan-Widjanarko-Resume.docx" download>Resume <span aria-hidden="true">↓</span></a>
+              <a class="start start-ghost" href="assets/docs/Ivan-Widjanarko-Cover-Letter.docx" download>Cover letter <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="city-window" aria-hidden="true">
+            <span class="window-tag">Selamat Datang Monument</span>
+          </div>
+        </section>
+
+      </div>
+
+      <nav class="controls" aria-label="Slides">
+        <span class="progress" aria-hidden="true"><span id="progress-bar"></span></span>
+        <button class="ctl" id="prev" type="button"><span aria-hidden="true">←</span> <span class="ctl-label" id="prev-label">Previous</span></button>
+        <p class="count" id="count" aria-live="polite">1 / 8</p>
+        <button class="ctl ctl-next" id="next" type="button"><span class="ctl-label" id="next-label">Next</span> <span aria-hidden="true">→</span></button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="wind" id="wind" aria-hidden="true"><div class="wind-sheet"></div></div>
+
+  <script type="module" src="js/about.js"></script>
+  <script type="module" src="js/deck.js"></script>
+</body>
+</html>

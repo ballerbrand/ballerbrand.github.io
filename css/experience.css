@@ -1,0 +1,182 @@
+/* Experience page: a vertical timeline, newest first. */
+
+.timeline {
+  position: relative;
+  gap: 22px;
+  padding-left: 64px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 60px;
+  left: 43px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2f74d6, #e2574a 50%, #2f9468);
+  opacity: 0.55;
+}
+
+.job {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: 22px;
+  left: -64px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--tone);
+  box-shadow: 0 0 0 5px #eaf6fd;
+}
+
+.job-card {
+  padding: 22px 26px 24px;
+  border-radius: 22px;
+  border-top: 6px solid var(--tone);
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(38, 66, 96, 0.16);
+  animation: settle 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.job:nth-child(1) .job-card { animation-delay: 0.45s; }
+.job:nth-child(2) .job-card { animation-delay: 0.6s; }
+.job:nth-child(3) .job-card { animation-delay: 0.75s; }
+
+.when {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.job-card h2 {
+  margin: 6px 0 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5d7389;
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #3b4f64;
+}
+
+.points li::marker {
+  color: var(--tone);
+}
+
+.points strong {
+  color: #26374a;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3b4f64;
+  border-radius: 999px;
+  background: #eef5fb;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 46px;
+  }
+
+  .timeline::before {
+    left: 27px;
+  }
+
+  .dot {
+    left: -46px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .job-card {
+    padding: 18px 18px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-card {
+    animation: none;
+  }
+}
+
+/* ----- skills ----- */
+
+.skills-wrap {
+  padding-top: 0;
+}
+
+.skills {
+  border-top: 6px solid #7a64c8;
+  animation-delay: 0.9s;
+}
+
+.skills h3 {
+  margin: 22px 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5d7389;
+}
+
+.skills h3:first-of-type {
+  margin-top: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.chips-blue li { color: #1f5fbf; background: #e4effd; }
+.chips-green li { color: #1f7a54; background: #e1f4ea; }
+.chips-purple li { color: #5a46a8; background: #ece8fa; }

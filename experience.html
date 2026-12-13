@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience &amp; Skills · Ivan Widjanarko</title>
+  <meta name="description" content="Ivan Widjanarko's professional experience at Ally Logistics, Padnos, and the Texas Advanced Computing Center." />
+  <link rel="stylesheet" href="css/wind.css" />
+  <link rel="stylesheet" href="css/gbk.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/experience.css" />
+  <script>
+    // Arriving from the city: start behind the clouds, then let them blow away.
+    if (sessionStorage.getItem('wind')) {
+      sessionStorage.removeItem('wind');
+      document.documentElement.classList.add('arriving');
+    }
+  </script>
+  <noscript><style>.wind { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="sky-cloud" style="--top: 9%; --size: 150px; --time: 95s; --start: -20s"></span>
+    <span class="sky-cloud" style="--top: 30%; --size: 110px; --time: 120s; --start: -75s"></span>
+    <span class="sky-cloud" style="--top: 62%; --size: 170px; --time: 105s; --start: -50s"></span>
+    <span class="sky-cloud" style="--top: 84%; --size: 130px; --time: 135s; --start: -110s"></span>
+    <canvas class="street" id="street" data-landmark="monas" data-beside=".timeline"></canvas>
+  </div>
+
+  <header class="top">
+    <div>
+      <h1>Experience &amp; Skills</h1>
+      <p>Monas · Merdeka Square</p>
+    </div>
+    <a class="pill" id="back" href="index.html">Back to city</a>
+  </header>
+
+  <main class="about timeline">
+      <article class="job" style="--tone: #2f74d6">
+        <span class="dot" aria-hidden="true">1</span>
+        <div class="job-card">
+          <p class="when">February 2026 – Present · Grand Rapids, MI</p>
+          <h2>Ally Logistics</h2>
+          <p class="role">Product Engineer</p>
+          <ul class="points">
+          <li>Led development of a proprietary shipper TMS for LTL and TL freight, with a built-in quoting engine that automatically pulls carrier rates and tracking data, saving the internal team <strong>10+ hours weekly</strong> and attracting interest from large enterprise shippers.</li>
+          <li>Spearheaded a proprietary AR &amp; AP application, saving <strong>500+ billing hours annually</strong> by eliminating manual document matching, rate audits, and cross-system navigation. It uses an AI model trained to classify document types, and OCR to extract data and match it to loads automatically.</li>
+          <li>Managed engineering initiatives, working with freight brokers and turning repetitive tasks into workflow automations, saving <strong>100+ hours</strong> through custom applications and automations.</li>
+          </ul>
+          <ul class="tags" aria-label="Skills used"><li>TMS</li><li>AI &amp; OCR</li><li>Automation</li><li>Quoting engine</li></ul>
+        </div>
+      </article>
+      <article class="job" style="--tone: #e2574a">
+        <span class="dot" aria-hidden="true">2</span>
+        <div class="job-card">
+          <p class="when">April 2025 – February 2026 · Grand Rapids, MI</p>
+          <h2>Padnos</h2>
+          <p class="role">Financial Planning and Business Analyst</p>
+          <ul class="points">
+          <li>Identified <strong>$1.2M in underperforming areas</strong> through detailed margin analysis across product lines, comparing against benchmarks to guide resource allocation and boost profitability.</li>
+          <li>Developed a company-wide margin calculator using Excel integrations, standardizing analysis across departments and uncovering <strong>$800K in potential savings per year</strong>.</li>
+          <li>Used database pipelines and Tableau for automated reporting, building real-time KPI dashboards that surface trends quickly and remove the risk of human error.</li>
+          </ul>
+          <ul class="tags" aria-label="Skills used"><li>Excel</li><li>Tableau</li><li>SQL pipelines</li><li>KPI dashboards</li></ul>
+        </div>
+      </article>
+      <article class="job" style="--tone: #2f9468">
+        <span class="dot" aria-hidden="true">3</span>
+        <div class="job-card">
+          <p class="when">May 2024 – August 2024</p>
+          <h2>Texas Advanced Computing Center</h2>
+          <p class="role">AI Development Intern</p>
+          <ul class="points">
+          <li>Developed an image recognition model that detects flipped cars after natural hazards with <strong>87% accuracy</strong>, by fine-tuning and experimenting with architectures and hyperparameters for better object detection.</li>
+          <li>Built end-to-end AI pipelines with Python scripts and API integrations, cutting manual preprocessing time by <strong>15+ hours a week</strong> and speeding up model iteration.</li>
+          <li>Managed the full AI model lifecycle, from data collection through training, evaluation, and deployment, gaining hands-on experience with scalable AI workflows.</li>
+          </ul>
+          <ul class="tags" aria-label="Skills used"><li>Python</li><li>Computer vision</li><li>APIs</li><li>Model deployment</li></ul>
+        </div>
+      </article>
+  </main>
+
+  <section class="about skills-wrap" aria-labelledby="skills-title">
+    <div class="panel skills">
+      <h2 id="skills-title">Skills</h2>
+
+      <h3>Technical proficiency</h3>
+      <ul class="chips chips-blue"><li>Python</li><li>SQL</li><li>Tableau</li><li>R</li><li>C++</li><li>C#</li><li>Java</li><li>Excel</li><li>SAP</li><li>Workday</li><li>AI &amp; Machine Learning</li></ul>
+
+      <h3>Functional &amp; analytical</h3>
+      <ul class="chips chips-green"><li>Financial Forecasting</li><li>SQL Pipeline Development</li><li>Budgeting</li><li>Data Visualization</li><li>Database Management</li><li>Process Automation</li><li>Project Management</li><li>Risk Assessment</li></ul>
+
+      <h3>Recently picked up</h3>
+      <ul class="chips chips-purple"><li>Playwright &amp; automated testing</li><li>PostHog</li><li>MCP</li><li>Parallel AI agents</li></ul>
+    </div>
+  </section>
+
+  <div class="wind" id="wind" aria-hidden="true"><div class="wind-sheet"></div></div>
+
+  <script type="module" src="js/about.js"></script>
+</body>
+</html>

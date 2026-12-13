@@ -1,0 +1,1223 @@
+/* About me: the career walking deck, one slide at a time beside an outline.
+   Shares the sky, header and buttons with gbk.css. Colours follow the Canva deck. */
+
+:root {
+  --navy: #131b2d;
+  --navy-soft: #202a43;
+  --gold: #e6ad45;
+  --gold-ink: #9a7426;
+  --amber: #e0a03a;
+  --blue: #2f6fd6;
+  --red: #d6564a;
+  --teal: #2f9478;
+  --cream: #f6f3ec;
+  --paper: #fffdf8;
+  --line: #e8e2d3;
+  --ink: #182033;
+  --muted: #5a6476;
+  --deck-font: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.defs {
+  position: absolute;
+}
+
+.top {
+  padding-top: 20px;
+}
+
+.top h1 {
+  font-size: 26px;
+}
+
+/* ----- layout: outline on the left, the slide on the right ----- */
+
+.deck-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1200px);
+  justify-content: center;
+  align-items: start;
+  gap: 20px;
+  padding: 18px 32px 28px;
+  font-family: var(--deck-font);
+}
+
+/* With scripts, the whole deck fits the window and only the slide scrolls, if it must. */
+.js body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+}
+
+.js .deck-layout {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+/* ----- outline ----- */
+
+.rail {
+  position: sticky;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 12px 14px;
+  overflow-y: auto;
+  color: #e9e4d8;
+  border-radius: 22px;
+  background: var(--navy);
+  box-shadow: 0 14px 34px rgba(19, 27, 45, 0.28);
+  animation: settle 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.js .rail {
+  position: static;
+  align-self: stretch;
+}
+
+.rail-title {
+  margin: 2px 10px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.outline {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outline a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #c9d0de;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.outline a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.outline a[aria-current='true'] {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.outline .num {
+  flex: none;
+  width: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.outline .num:empty::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.outline a[aria-current='true'] .num {
+  color: var(--gold-ink);
+}
+
+.rail-docs {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rail-docs .rail-title {
+  margin-top: 0;
+}
+
+.doc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #e9e4d8;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background 0.15s ease;
+}
+
+.doc:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.doc small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #8f98ac;
+}
+
+.doc-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  border-radius: 9px;
+  background: var(--gold);
+}
+
+.rail-hint {
+  margin: 12px 10px 0;
+  font-size: 12px;
+  color: #8f98ac;
+}
+
+html:not(.js) .rail-hint {
+  display: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  color: #e9e4d8;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rail a:focus-visible,
+.stage a:focus-visible,
+.stage button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ----- stage ----- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  border-radius: 22px;
+  background: var(--cream);
+  box-shadow: 0 16px 40px rgba(19, 27, 45, 0.22);
+  animation: settle 0.8s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.js .stage {
+  align-self: center;
+  height: 100%;
+  max-height: 860px;
+  background: transparent;
+}
+
+.slides {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.js .slides {
+  container-type: size;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5em 3em 2.2em;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.js .slide {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(12.5px, min(1.42cqw, 2.45cqh), 17.5px);
+}
+
+.js .slide:not(.is-active) {
+  display: none;
+}
+
+.js .slide.is-active {
+  animation: slide-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:where(.slide) p {
+  margin: 0;
+}
+
+:where(.slide) strong {
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.slide h2 {
+  margin: 0.2em 0 0;
+  font-size: 2.55em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.slide h3 {
+  margin: 0;
+  font-size: 1.08em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.subtitle {
+  margin-top: 0.45em;
+  color: var(--muted);
+}
+
+.tile {
+  padding: 1.2em 1.3em;
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+  background: var(--paper);
+}
+
+.tile-top {
+  border-top: 4px solid var(--tone);
+}
+
+:where(.tile) p,
+:where(.tile) ul {
+  font-size: 0.94em;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+:where(.tile) ul {
+  display: grid;
+  align-content: start;
+  gap: 0.35em;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.tile li::marker {
+  color: var(--tone, var(--gold));
+}
+
+.label {
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kicker {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+/* ----- controls ----- */
+
+.controls {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+html:not(.js) .controls {
+  display: none;
+}
+
+.progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.progress span {
+  display: block;
+  width: var(--done, 12.5%);
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.35s ease;
+}
+
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  border: 0;
+  border-radius: 999px;
+  background: #efe9dc;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.ctl:hover {
+  background: #e5ddcb;
+}
+
+.ctl:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ctl-next {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+.ctl-next:hover {
+  background: var(--navy-soft);
+}
+
+.ctl-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ----- navy slides: the cover and the last stop ----- */
+
+.slide-navy {
+  color: #f3efe6;
+  background: var(--navy);
+}
+
+.slide-navy .eyebrow {
+  color: var(--gold);
+}
+
+.slide-navy strong {
+  color: #ffffff;
+}
+
+.slide-cover {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 2.4em;
+}
+
+/* A window onto the live city behind the page. The navy around it is the
+   window's own shadow, so the slide itself stays see-through there. */
+.js .slide-cover {
+  overflow: hidden;
+  background: transparent;
+}
+
+.cover-copy {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.city-window {
+  position: relative;
+  flex: 1;
+  border-radius: 1.1em;
+  box-shadow: 0 0 0 200vmax var(--navy), inset 0 0 0 1px rgba(230, 173, 69, 0.45);
+}
+
+html:not(.js) .city-window {
+  display: none;
+}
+
+.window-tag {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  padding: 0.45em 0.8em;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border-radius: 999px;
+  background: rgba(19, 27, 45, 0.72);
+}
+
+.window-tag::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: #5fd38a;
+}
+
+.slide-cover h2 {
+  font-size: 3.5em;
+  color: #ffffff;
+}
+
+.rule {
+  display: block;
+  width: 3.2em;
+  height: 3px;
+  margin: 1.2em 0;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.degree {
+  line-height: 1.5;
+  color: #c3cad8;
+}
+
+.degree strong {
+  display: block;
+  font-size: 1.1em;
+}
+
+.tagline {
+  max-width: 26em;
+  margin-top: 1.4em;
+  padding: 0.9em 1.1em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+  border: 1.5px solid var(--gold);
+  border-radius: 0.7em;
+}
+
+.start {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.5em;
+  margin-top: 1.6em;
+  padding: 0.8em 1.3em;
+  font-size: 0.95em;
+  font-weight: 800;
+  color: var(--navy);
+  text-decoration: none;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.start:hover {
+  background: #f0bd5c;
+  transform: translateY(-1px);
+}
+
+.start-ghost {
+  color: var(--gold);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.start-ghost:hover {
+  background: rgba(230, 173, 69, 0.12);
+}
+
+.quote {
+  margin: 1em 0 0;
+}
+
+.quote p {
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.quote footer {
+  margin-top: 0.8em;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.quote footer::before {
+  content: '— ';
+}
+
+.contact {
+  display: grid;
+  gap: 0.35em;
+  margin: 2em 0 0;
+  padding: 0;
+  font-size: 0.95em;
+  list-style: none;
+}
+
+.contact a {
+  color: #e9e4d8;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+}
+
+.downloads .start {
+  margin-top: 1.4em;
+}
+
+/* ----- 01 about me ----- */
+
+.nutshell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr);
+  align-items: start;
+  gap: 2.2em;
+  margin-top: 2em;
+}
+
+.bio {
+  display: grid;
+  gap: 1em;
+}
+
+.portrait {
+  width: 8em;
+  height: 8em;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--paper), 0 6px 18px rgba(24, 32, 51, 0.16);
+}
+
+.lead {
+  font-size: 1.22em;
+  line-height: 1.45;
+}
+
+.bio p:not(.lead) {
+  font-size: 0.94em;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.chips {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.85em 1em;
+  font-size: 0.95em;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  border-radius: 0.8em;
+  background: var(--navy);
+}
+
+.chips span {
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.chips a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.side .tile h3 {
+  margin-bottom: 0.75em;
+  padding-bottom: 0.55em;
+  border-bottom: 2px solid var(--gold);
+}
+
+.side dl {
+  display: grid;
+  margin: 0;
+}
+
+.side dt {
+  margin-top: 0.7em;
+  font-size: 0.94em;
+  font-weight: 700;
+}
+
+.side dt:first-child {
+  margin-top: 0;
+}
+
+.side dd {
+  margin: 0.1em 0 0;
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ----- 02 experience ----- */
+
+.slide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em 1.5em;
+}
+
+.monas-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.65em 0.7em 0.65em 1.1em;
+  font-size: 0.95em;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.9em;
+  background: var(--navy);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.monas-link small {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 0.8em;
+  font-weight: 500;
+  color: #aab3c5;
+}
+
+.monas-link .arrow {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  color: var(--navy);
+  border-radius: 50%;
+  background: var(--gold);
+  transition: transform 0.15s ease;
+}
+
+.monas-link:hover {
+  background: var(--navy-soft);
+  transform: translateY(-1px);
+}
+
+.monas-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.journey {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 1.2em;
+}
+
+.road {
+  position: relative;
+  flex: none;
+  height: 10em;
+  margin: 0 -3em;
+}
+
+.road-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.road-svg path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.road-edge {
+  stroke: #e6dbc2;
+  stroke-width: 2.3em;
+}
+
+.road-top {
+  stroke: #1f2638;
+  stroke-width: 1.8em;
+}
+
+.road-line {
+  stroke: #efbf5e;
+  stroke-width: 0.13em;
+  stroke-dasharray: 0.8em 0.8em;
+}
+
+.prop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(1.5em * var(--s, 1));
+  height: calc(1.95em * var(--s, 1));
+  transform: translateX(-50%);
+}
+
+.prop.house {
+  width: 2.8em;
+  height: 2.66em;
+}
+
+.stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  bottom: -1.3em;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--tone);
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  box-shadow: 0 0 0 0.3em var(--tone), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1.3em -3em 0;
+  padding: 0;
+  text-align: center;
+  list-style: none;
+}
+
+.stops li {
+  padding: 0 1.3em;
+}
+
+.stops li::before {
+  content: '';
+  display: block;
+  height: 3px;
+  margin: 0 0.4em 1em;
+  border-radius: 2px;
+  background: var(--tone);
+}
+
+.role {
+  font-size: 0.74em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stops h3 {
+  margin: 0.3em 0 0.5em;
+  font-size: 1.15em;
+}
+
+.stops li p:not(.role) {
+  font-size: 0.92em;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ----- 03 skills ----- */
+
+.skill-list {
+  display: grid;
+  margin: 1.8em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 15em) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5em;
+  padding: 1.15em 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-list li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.skill-list .num {
+  padding-top: 0.05em;
+  font-size: 1.05em;
+  font-weight: 800;
+  color: var(--tone);
+}
+
+.skill-list h3 {
+  font-size: 1.12em;
+}
+
+.tools {
+  margin-top: 0.3em;
+  font-size: 0.82em;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.skill-list li > p {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ----- 04 to 06: three cards ----- */
+
+/* Each card is a subgrid of the row, so labels and plans line up across all three. */
+.trio {
+  flex: 0 1 27em;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0 1.1em;
+  margin-top: 1.5em;
+}
+
+.trio-values {
+  grid-template-rows: auto auto auto auto 1fr;
+}
+
+.trio .tile {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  align-content: start;
+  row-gap: 0.6em;
+}
+
+.mono {
+  font-size: 3em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.trio .tile > .kicker {
+  margin-top: 0.4em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+
+.plan {
+  display: grid;
+  align-content: start;
+  gap: 0.4em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line);
+}
+
+/* ----- smaller windows ----- */
+
+/* Short laptop screens: give the slide the room the header would take. */
+@media (max-height: 760px) and (min-width: 901px) {
+  .top {
+    padding-top: 12px;
+  }
+
+  .top h1 {
+    font-size: 22px;
+  }
+
+  .top p {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  .top .pill {
+    padding: 9px 14px;
+  }
+
+  .deck-layout {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .outline a {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .deck-layout {
+    grid-template-columns: 196px minmax(0, 1fr);
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Phones and narrow windows: one column, the page scrolls, the outline rides along on top. */
+@media (max-width: 900px) {
+  .js body {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .deck-layout,
+  .js .deck-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 14px 14px 24px;
+  }
+
+  .rail,
+  .js .rail {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+    flex-direction: row;
+    padding: 6px;
+    overflow-x: auto;
+    border-radius: 16px;
+    scrollbar-width: none;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > .rail-title,
+  .rail-docs,
+  .rail-hint {
+    display: none;
+  }
+
+  .outline {
+    display: flex;
+    gap: 4px;
+  }
+
+  .outline a {
+    padding: 8px 12px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .js .stage {
+    height: auto;
+    max-height: none;
+  }
+
+  .js .slides {
+    container-type: normal;
+  }
+
+  .js .slide {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    font-size: 15px;
+  }
+
+  .slide {
+    padding: 1.6em 1.3em 1.8em;
+  }
+
+  .slide h2 {
+    font-size: 2em;
+  }
+
+  .slide-cover {
+    flex-direction: column;
+  }
+
+  .cover-copy {
+    flex: none;
+  }
+
+  .slide-cover h2 {
+    font-size: 2.6em;
+  }
+
+  .city-window {
+    flex: none;
+    height: 15em;
+  }
+
+  .nutshell,
+  .side,
+  .chips,
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trio {
+    flex: none;
+    grid-template-rows: none;
+    gap: 1em;
+  }
+
+  .trio .tile {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .road {
+    display: none;
+  }
+
+  .stops {
+    gap: 1.4em;
+    margin: 0;
+    text-align: left;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stops li {
+    padding: 0;
+  }
+
+  .stops li::before {
+    width: 3em;
+    margin: 0 0 0.8em;
+  }
+
+  .skill-list li {
+    grid-template-columns: 2.2em minmax(0, 1fr);
+    gap: 0.6em 1em;
+  }
+
+  .skill-list li > p {
+    grid-column: 2;
+  }
+
+  .controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .ctl {
+    padding: 10px 13px;
+  }
+
+  .ctl-label {
+    max-width: 30vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .stage,
+  .js .slide.is-active {
+    animation: none;
+  }
+
+  .progress span,
+  .monas-link,
+  .monas-link .arrow,
+  .start {
+    transition: none;
+  }
+}

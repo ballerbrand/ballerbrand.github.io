@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects · Ivan Widjanarko</title>
+  <meta name="description" content="Projects by Ivan Widjanarko on GitHub: machine learning and AI, web and app development, data analytics and games." />
+  <link rel="stylesheet" href="css/wind.css" />
+  <link rel="stylesheet" href="css/gbk.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <script>
+    // Arriving from the city: start behind the clouds, then let them blow away.
+    if (sessionStorage.getItem('wind')) {
+      sessionStorage.removeItem('wind');
+      document.documentElement.classList.add('arriving');
+    }
+  </script>
+  <noscript><style>.wind { display: none; } .ring, .works-foot { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="sky-cloud" style="--top: 9%; --size: 150px; --time: 95s; --start: -20s"></span>
+    <span class="sky-cloud" style="--top: 30%; --size: 110px; --time: 120s; --start: -75s"></span>
+    <span class="sky-cloud" style="--top: 62%; --size: 170px; --time: 105s; --start: -50s"></span>
+    <span class="sky-cloud" style="--top: 84%; --size: 130px; --time: 135s; --start: -110s"></span>
+    <canvas class="street" id="street" data-landmark="dirgantara"></canvas>
+  </div>
+
+  <header class="top">
+    <div>
+      <h1>Projects</h1>
+      <p>Dirgantara Monument · Pancoran</p>
+    </div>
+    <a class="pill" id="back" href="index.html">Back to city</a>
+  </header>
+
+  <main class="works">
+    <h2 class="sr-only">Selected projects</h2>
+
+    <!-- The projects orbit the monument; the one at the foot of the orbit is in front. -->
+    <section class="ring" id="ring" aria-roledescription="carousel" aria-label="Projects"></section>
+
+    <footer class="works-foot">
+      <p class="works-note">Scroll to explore</p>
+
+      <div class="now">
+        <div class="now-text" id="now" aria-live="polite"></div>
+        <div class="now-nav">
+          <button type="button" class="nudge nudge-prev" id="prev" aria-label="Previous project"></button>
+          <div class="dots" id="dots"></div>
+          <button type="button" class="nudge nudge-next" id="next" aria-label="Next project"></button>
+        </div>
+      </div>
+
+      <p class="works-note works-count" id="count" aria-hidden="true"><strong>01</strong> / 05</p>
+    </footer>
+
+    <noscript>
+      <ul class="fallback">
+        <li><a href="https://github.com/ballerbrand/Danger-Detection-using-Machine-Learning">Danger detection with YOLOv11</a></li>
+        <li><a href="https://github.com/ballerbrand/SEC-Fillings-10k-Scrapper-and-Chatbot">SEC 10-K scraper &amp; chatbot</a></li>
+        <li><a href="https://github.com/ballerbrand/Calvin-Klean">Calvin Klean</a></li>
+        <li>
+          <a href="https://github.com/ballerbrand/Nursing-Student-Progress-Data-Validation">Calvin Nursing VR study</a> ·
+          <a href="https://r.cs.calvin.edu/s/b7a0589a0626f37fa8b43/file_show?path=%2Frprojects%2Fiw3%2FNewVRNursing%2Fdraft_presentation.html">Presentation</a>
+        </li>
+        <li><a href="https://github.com/ballerbrand/Escape-Hope-Game">Escape Hope</a> · <a href="https://escape-hope.netlify.app/">Play it</a></li>
+      </ul>
+    </noscript>
+  </main>
+
+  <div class="wind" id="wind" aria-hidden="true"><div class="wind-sheet"></div></div>
+
+  <script type="module" src="js/projects.js"></script>
+</body>
+</html>

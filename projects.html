@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Projects · Ivan Widjanarko</title>
-  <meta name="description" content="Projects by Ivan Widjanarko on GitHub: machine learning and AI, web and app development, data analytics and games." />
+  <meta name="description" content="Projects by Ivan Widjanarko: machine learning, web apps, data analysis, and a game." />
   <link rel="stylesheet" href="css/wind.css" />
   <link rel="stylesheet" href="css/gbk.css" />
   <link rel="stylesheet" href="css/projects.css" />
@@ -15,7 +15,7 @@
       document.documentElement.classList.add('arriving');
     }
   </script>
-  <noscript><style>.wind { display: none; } .ring, .works-foot { display: none; }</style></noscript>
+  <noscript><style>.wind { display: none; }</style></noscript>
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -35,42 +35,72 @@
   </header>
 
   <main class="works">
-    <h2 class="sr-only">Selected projects</h2>
+    <a class="project" href="https://github.com/ballerbrand/Danger-Detection-using-Machine-Learning" target="_blank" rel="noopener noreferrer">
+      <span class="project-art is-photo" style="--panel: #ddd6f8">
+        <img src="assets/projects/danger-preds.jpg" alt="" />
+      </span>
+      <span class="project-copy">
+        <span class="project-title">Danger detection</span>
+        <span class="project-meta">DATA 202 · Calvin University</span>
+      </span>
+    </a>
 
-    <!-- The projects orbit the monument; the one at the foot of the orbit is in front. -->
-    <section class="ring" id="ring" aria-roledescription="carousel" aria-label="Projects"></section>
+    <a class="project" href="https://github.com/ballerbrand/SEC-Fillings-10k-Scrapper-and-Chatbot" target="_blank" rel="noopener noreferrer">
+      <span class="project-art" style="--panel: #d4f0e3">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="10" y="6" width="32" height="42" rx="4" fill="#f7fffb" stroke="#26374a" stroke-width="3"/>
+          <path d="M17 16h18M17 23h18M17 30h12" stroke="#2f9468" stroke-width="3" stroke-linecap="round"/>
+          <path d="M30 36h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-9l-7 6v-6h-6a4 4 0 0 1-4-4V40a4 4 0 0 1 4-4Z" fill="#7dcea0" stroke="#26374a" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="36" cy="45" r="2" fill="#26374a"/><circle cx="42" cy="45" r="2" fill="#26374a"/><circle cx="48" cy="45" r="2" fill="#26374a"/>
+        </svg>
+      </span>
+      <span class="project-copy">
+        <span class="project-title">SEC 10-K chatbot</span>
+        <span class="project-meta">NLP experiment</span>
+      </span>
+    </a>
 
-    <footer class="works-foot">
-      <p class="works-note">Scroll to explore</p>
+    <a class="project" href="https://github.com/ballerbrand/Calvin-Klean" target="_blank" rel="noopener noreferrer">
+      <span class="project-art is-mark is-klean" style="--panel: #d7e7fb">
+        <img src="assets/projects/calvinklean-logo.png" alt="" />
+      </span>
+      <span class="project-copy">
+        <span class="project-title">Calvin Klean</span>
+        <span class="project-meta">CS 262 · team of six</span>
+      </span>
+    </a>
 
-      <div class="now">
-        <div class="now-text" id="now" aria-live="polite"></div>
-        <div class="now-nav">
-          <button type="button" class="nudge nudge-prev" id="prev" aria-label="Previous project"></button>
-          <div class="dots" id="dots"></div>
-          <button type="button" class="nudge nudge-next" id="next" aria-label="Next project"></button>
-        </div>
-      </div>
+    <article class="project">
+      <a class="project-cover" href="https://github.com/ballerbrand/Nursing-Student-Progress-Data-Validation" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">Nursing VR study, view code</span>
+      </a>
+      <span class="project-art is-mark" style="--panel: #f8d6e0">
+        <img src="assets/calvinnursing.jpeg" alt="" />
+      </span>
+      <span class="project-copy">
+        <span class="project-title">Nursing VR study</span>
+        <span class="project-meta">STAT 245 · Calvin Nursing</span>
+      </span>
+      <a class="project-also" href="https://r.cs.calvin.edu/s/b7a0589a0626f37fa8b43/file_show?path=%2Frprojects%2Fiw3%2FNewVRNursing%2Fdraft_presentation.html" target="_blank" rel="noopener noreferrer">Presentation</a>
+    </article>
 
-      <p class="works-note works-count" id="count" aria-hidden="true"><strong>01</strong> / 05</p>
-    </footer>
-
-    <noscript>
-      <ul class="fallback">
-        <li><a href="https://github.com/ballerbrand/Danger-Detection-using-Machine-Learning">Danger detection with YOLOv11</a></li>
-        <li><a href="https://github.com/ballerbrand/SEC-Fillings-10k-Scrapper-and-Chatbot">SEC 10-K scraper &amp; chatbot</a></li>
-        <li><a href="https://github.com/ballerbrand/Calvin-Klean">Calvin Klean</a></li>
-        <li>
-          <a href="https://github.com/ballerbrand/Nursing-Student-Progress-Data-Validation">Calvin Nursing VR study</a> ·
-          <a href="https://r.cs.calvin.edu/s/b7a0589a0626f37fa8b43/file_show?path=%2Frprojects%2Fiw3%2FNewVRNursing%2Fdraft_presentation.html">Presentation</a>
-        </li>
-        <li><a href="https://github.com/ballerbrand/Escape-Hope-Game">Escape Hope</a> · <a href="https://escape-hope.netlify.app/">Play it</a></li>
-      </ul>
-    </noscript>
+    <article class="project">
+      <a class="project-cover" href="https://escape-hope.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <span class="sr-only">Escape Hope, play it live</span>
+      </a>
+      <span class="project-art is-knight" style="--panel: #f8dcc9">
+        <img src="assets/projects/escapehope-knight.png" alt="" />
+      </span>
+      <span class="project-copy">
+        <span class="project-title">Escape Hope</span>
+        <span class="project-meta">CS 108 · first project</span>
+      </span>
+      <a class="project-also" href="https://github.com/ballerbrand/Escape-Hope-Game" target="_blank" rel="noopener noreferrer">View code</a>
+    </article>
   </main>
 
   <div class="wind" id="wind" aria-hidden="true"><div class="wind-sheet"></div></div>
 
-  <script type="module" src="js/projects.js"></script>
+  <script type="module" src="js/about.js"></script>
 </body>
 </html>

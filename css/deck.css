@@ -1074,15 +1074,9 @@ html:not(.js) .city-window {
     position: sticky;
     top: 8px;
     z-index: 5;
-    flex-direction: row;
-    padding: 6px;
-    overflow-x: auto;
+    padding: 8px;
+    overflow: visible;
     border-radius: 16px;
-    scrollbar-width: none;
-  }
-
-  .rail::-webkit-scrollbar {
-    display: none;
   }
 
   .rail > .rail-title,
@@ -1093,11 +1087,12 @@ html:not(.js) .city-window {
 
   .outline {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
   }
 
   .outline a {
-    padding: 8px 12px;
+    padding: 8px 11px;
     font-size: 13.5px;
     white-space: nowrap;
   }

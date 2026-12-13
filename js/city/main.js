@@ -11,6 +11,7 @@ import { buildSky } from './sky.js';
 import { buildSigns } from './signs.js';
 import { buildFoodSigns } from './foodcourt.js';
 import { buildIndomaretSigns } from './indomaret.js';
+import { HALF } from './layout.js';
 import { createRenderer, keepSmooth, matte } from './render.js';
 import { leaveTo, arrive } from '../wind.js';
 
@@ -62,6 +63,14 @@ function start() {
       hits.push(hit);
     }
   }
+  // A finger is less precise than a cursor, so the invisible targets grow on touch screens.
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  if (coarse) {
+    for (const hit of hits) {
+      hit.scale.x = 1.9;
+      hit.scale.z = 1.9;
+    }
+  }
 
   const trees = buildTrees(treeList);
   const traffic = buildTraffic(rng);
@@ -87,12 +96,42 @@ function start() {
   controls.rotateSpeed = 0.55;
   controls.update();
 
+  // Scale the island up until it fills the window, leaving room for the title above
+  // and the hint below, and never so far that a corner or the Monas flame is cut off.
+  function fitView() {
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    const v = new THREE.Vector3();
+    const points = [
+      [-HALF, 1, -HALF], [HALF, 1, -HALF], [-HALF, 1, HALF], [HALF, 1, HALF],
+      [0, 58, -54],
+    ];
+    let maxX = 0;
+    let highest = 0;
+    let lowest = 0;
+    for (const [x, y, z] of points) {
+      v.set(x, y, z).project(camera);
+      maxX = Math.max(maxX, Math.abs(v.x));
+      highest = Math.max(highest, v.y);
+      lowest = Math.min(lowest, v.y);
+    }
+    const room = Math.min(
+      0.92 / Math.max(maxX, 0.05),
+      highest > 0.05 ? 0.8 / highest : 2.6,
+      lowest < -0.05 ? 0.9 / -lowest : 2.6
+    );
+    camera.zoom = Math.min(Math.max(room, 0.85), 2.6);
+    camera.updateProjectionMatrix();
+  }
+
   function resize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const box = canvas.getBoundingClientRect();
+    const w = box.width || window.innerWidth;
+    const h = box.height || window.innerHeight;
     const aspect = w / h;
     // Enough room for the whole island, whichever way the window is shaped.
-    const half = Math.max(85, 128 / aspect);
+    // A tall phone keeps the island filling the width instead of shrinking into a strip.
+    const half = Math.max(85, 108 / aspect);
     camera.left = -half * aspect;
     camera.right = half * aspect;
     // Slightly off-centre, so the island sits a touch below the page title.
@@ -100,13 +139,27 @@ function start() {
     camera.bottom = -half * 0.95;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    // Refit when the window's shape changes, not when the browser bar shows or hides,
+    // so a pinch-zoom survives that.
+    if (Math.abs(aspect - fittedAspect) > 0.35) {
+      fittedAspect = aspect;
+      // A tall screen looks down more steeply, so the island fills it instead of
+      // sitting in a thin band with sky above and below.
+      const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+      sph.phi = aspect < 0.85 ? 0.7 : 0.96;
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+      controls.update();
+      fitView();
+    }
   }
+  let fittedAspect = 0;
   // Draw as sharply as this machine can keep smooth.
   const smooth = keepSmooth('map', (ratio) => {
     renderer.setPixelRatio(ratio);
     resize();
   });
   window.addEventListener('resize', resize);
+  window.visualViewport?.addEventListener('resize', resize);
 
   // Keep the island in view when panning.
   const LIMIT = 70;
@@ -146,37 +199,60 @@ function start() {
     if (lm) {
       labelName.textContent = lm.name;
       labelArea.textContent = lm.area;
-      labelAction.textContent = lm.action || '';
+      labelAction.textContent = (lm.action || '').replace('Click', coarse ? 'Tap' : 'Click');
     }
     label.classList.toggle('show', Boolean(lm));
   }
 
   function track(event) {
-    pointer.set((event.clientX / window.innerWidth) * 2 - 1, -(event.clientY / window.innerHeight) * 2 + 1);
+    const box = canvas.getBoundingClientRect();
+    pointer.set(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     pointerInside = true;
   }
-  canvas.addEventListener('pointermove', track);
+  // A finger always starts a camera drag, so a tap used to be thrown away as "looking around"
+  // and a monument could never be opened. A short, still press goes in; a real drag looks around.
+  const TAP_MOUSE = 6;
+  const TAP_TOUCH = 22;
+  const fingers = new Set();
   let press = null;
   canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
     track(event);
-    press = { x: event.clientX, y: event.clientY, time: performance.now(), hoveredBefore: hovered, touch: event.pointerType !== 'mouse' };
-    // On touch screens a tap is the only way to "hover".
-    if (event.pointerType !== 'mouse') setHovered(pick());
+    fingers.add(event.pointerId);
+    press = { x: event.clientX, y: event.clientY, time: performance.now(), id: event.pointerId, touch: event.pointerType !== 'mouse', moved: false };
+    if (press.touch) setHovered(pick(true));
   });
-  canvas.addEventListener('click', (event) => {
+  canvas.addEventListener('pointermove', (event) => {
+    track(event);
+    if (!press || event.pointerId !== press.id || press.moved) return;
+    const limit = press.touch ? TAP_TOUCH : TAP_MOUSE;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) >= limit) {
+      press.moved = true;
+      document.body.classList.add('explored');
+      if (press.touch) setHovered(null);
+    }
+  });
+  function release(event) {
+    fingers.delete(event.pointerId);
     const p = press;
+    if (!p || event.pointerId !== p.id) return;
     press = null;
-    if (p) {
-      // A drag or a long hold is someone looking around, not a click.
-      const moved = Math.hypot(event.clientX - p.x, event.clientY - p.y) >= 6;
-      if (moved || performance.now() - p.time > 600) return;
+    const moved = Math.hypot(event.clientX - p.x, event.clientY - p.y);
+    const limit = p.touch ? TAP_TOUCH : TAP_MOUSE;
+    // Another finger still down means a pinch, not a tap.
+    if (p.moved || moved >= limit || performance.now() - p.time > 700 || fingers.size > 0) {
+      if (p.touch) setHovered(null);
+      return;
     }
     track(event);
     const lm = pick(true);
-    if (!lm || !lm.href) return;
-    // With a finger, the first tap shows the label and the second one goes in.
-    if (p && p.touch && p.hoveredBefore !== lm) return;
-    enter(lm);
+    if (lm?.href) enter(lm);
+    else if (p.touch) setHovered(null);
+  }
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', (event) => {
+    fingers.delete(event.pointerId);
+    if (press?.id === event.pointerId) press = null;
   });
 
   // Fly towards a landmark while the wind picks up, then open its page.
@@ -210,7 +286,6 @@ function start() {
   });
   controls.addEventListener('start', () => {
     dragging = true;
-    document.body.classList.add('explored');
   });
   controls.addEventListener('end', () => {
     dragging = false;
@@ -227,6 +302,7 @@ function start() {
     showMotionState();
   });
   showMotionState();
+  if (coarse) document.querySelector('.hud-hint').textContent = 'Drag to look around · Pinch to zoom · Tap a monument';
 
   // ----- frame loop -----
   const anchor = new THREE.Vector3();
@@ -253,8 +329,9 @@ function start() {
 
     if (flight) flight(now);
     controls.update();
-    if (!dragging && pointerInside && canHover) setHovered(pick());
-    else if (dragging) setHovered(null);
+    // A touch gesture sets dragging immediately, so that must not wipe the monument a finger is on.
+    if (dragging && !press?.touch) setHovered(null);
+    else if (!dragging && pointerInside && canHover) setHovered(pick());
 
     for (const lm of landmarks) {
       const goal = lm === hovered ? 1 : 0;
@@ -264,8 +341,13 @@ function start() {
 
     if (hovered) {
       anchor.copy(hovered.anchor).project(camera);
-      const x = (anchor.x * 0.5 + 0.5) * window.innerWidth;
-      const y = (-anchor.y * 0.5 + 0.5) * window.innerHeight;
+      const box = canvas.getBoundingClientRect();
+      const card = label.querySelector('.label-card');
+      const halfW = card.offsetWidth / 2;
+      const cardH = card.offsetHeight;
+      const edge = 10;
+      const x = Math.min(box.width - edge - halfW, Math.max(edge + halfW, (anchor.x * 0.5 + 0.5) * box.width));
+      const y = Math.min(box.height - edge, Math.max(cardH + 18, (-anchor.y * 0.5 + 0.5) * box.height));
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
 

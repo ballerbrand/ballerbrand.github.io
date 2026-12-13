@@ -230,8 +230,9 @@ body.failed #motion {
 
 @media (max-width: 640px) {
   .hud-title {
-    top: 18px;
-    left: 18px;
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    right: 148px;
   }
 
   .hud-title h1 {
@@ -243,15 +244,28 @@ body.failed #motion {
   }
 
   .hud-links {
-    top: auto;
-    right: 18px;
-    bottom: 18px;
-    left: 18px;
-    justify-content: space-between;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+  }
+
+  .hud-links button {
+    padding: 10px 14px;
   }
 
   .hud-hint {
-    display: none;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+    width: auto;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .label-card {
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
   }
 }
 

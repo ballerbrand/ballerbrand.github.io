@@ -312,7 +312,9 @@ body {
 
 @media (max-width: 640px) {
   .top {
-    padding: 18px 18px 0;
+    flex-wrap: wrap;
+    padding: max(16px, env(safe-area-inset-top)) 16px 0;
+    row-gap: 10px;
   }
 
   .top h1 {
@@ -322,13 +324,15 @@ body {
   .grounds {
     grid-template-columns: 1fr;
     gap: 18px;
-    padding: 18px;
+    padding: 18px 16px max(24px, env(safe-area-inset-bottom));
   }
 
   .lawn {
-    --court: min(46vh, 60vw);
+    --court: min(46vh, calc((100vw - 120px) * 0.72));
+    max-width: 100%;
     gap: 10px;
-    padding: 14px 34px;
+    padding: 14px 28px;
+    box-sizing: border-box;
   }
 
   .tree {

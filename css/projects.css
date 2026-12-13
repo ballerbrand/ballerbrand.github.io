@@ -124,6 +124,14 @@
   color: #5c6e82;
 }
 
+.project-blurb {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #4b5e72;
+}
+
 .project-also {
   align-self: start;
   margin: 2px 8px 0;

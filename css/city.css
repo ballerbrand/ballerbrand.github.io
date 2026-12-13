@@ -232,7 +232,8 @@ body.failed #motion {
   .hud-title {
     top: max(16px, env(safe-area-inset-top));
     left: max(16px, env(safe-area-inset-left));
-    right: 148px;
+    width: max-content;
+    max-width: calc(100% - 164px);
   }
 
   .hud-title h1 {

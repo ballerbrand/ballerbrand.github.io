@@ -615,8 +615,7 @@ function puriHouse(material) {
   group.add(B.build(material));
   const { x, z } = PLACES.puri;
   group.position.set(x, Y.lawn + 0.12, z);
-  // Turn the front-left three-quarter (gable, gate, palm) toward the default city camera.
-  group.rotation.y = 0.82;
+  // Front (gate, palm, street) faces +z, south toward the Bundaran HI road, in line with the grid.
 
   return {
     id: 'puri',
@@ -624,7 +623,7 @@ function puriHouse(material) {
     area: 'Puri Indah · Jakarta Barat',
     socials: SOCIALS,
     group,
-    hits: [hitBox(20, 12, 20, x, 0, z)],
+    hits: [hitBox(18, 12, 16, x, 0, z)],
     anchor: new THREE.Vector3(x, 9.4, z),
   };
 }

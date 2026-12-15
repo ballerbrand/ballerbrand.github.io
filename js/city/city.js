@@ -64,7 +64,10 @@ export function buildCity(B, rng) {
   });
 
   // ----- ordinary blocks -----
-  fillBlock(BLOCKS.w1, mids(9, 14), shops);
+  // Leave the west of w1 for the Puri Indah house.
+  const w1Mids = mids(9, 14);
+  row({ from: -48, to: BLOCKS.w1.x1 - 2.8, z: BLOCKS.w1.z0 + 2.4 + w1Mids.depth / 2, face: 'n', ...w1Mids });
+  row({ from: -48, to: BLOCKS.w1.x1 - 2.8, z: BLOCKS.w1.z1 - 2.4 - shops.depth / 2, face: 's', ...shops });
   fillBlock(BLOCKS.e1, mids(9, 14), shops);
   fillBlock(BLOCKS.c1, mids(12, 18), shops);
   fillBlock(BLOCKS.c2, mids(12, 18), shops);
@@ -116,6 +119,11 @@ export function buildCity(B, rng) {
     occupied.push({ x0: x - 6.7, x1: x + 6.7, z0: z - 4.1, z1: z + 4.1 });
   }
 
+  // ----- Puri Indah: a lawn plot for the house, west of Bundaran HI -----
+  const puri = PLACES.puri;
+  B.box(COLORS.lawn, 22, 0.08, 20, puri.x, Y.lawn, puri.z);
+  occupied.push({ x0: puri.x - 11.2, x1: puri.x + 11.2, z0: puri.z - 10.2, z1: puri.z + 10.2 });
+
   // ----- Dirgantara: a round forecourt, with a few homes on the avenue side -----
   const dg = PLACES.dirgantara;
   B.cyl(COLORS.walk, 9.5, 9.5, 0.12, 32, dg.x, Y.lawn, dg.z);
@@ -151,6 +159,7 @@ export function buildCity(B, rng) {
       (Math.abs(x - monas.x) < 16.2 && Math.abs(z - monas.z) < 16.2) || paths.some((p) => distToSeg(x, z, p) < 2.9),
     gbk: (x, z) => ((x - gbk.x) / (17.8 * GBK_STRETCH)) ** 2 + ((z - gbk.z) / 17.8) ** 2 < 1,
     dirgantara: (x, z) => Math.hypot(x - dg.x, z - dg.z) < 11.2,
+    w1: (x, z) => Math.abs(x - puri.x) < 11.4 && Math.abs(z - puri.z) < 10.4,
   };
   const density = { monas: 0.42, gbk: 0.6, dirgantara: 0.5, nw: 0.7, ne: 0.7 };
 

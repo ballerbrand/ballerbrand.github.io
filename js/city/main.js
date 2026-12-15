@@ -20,7 +20,19 @@ const label = document.getElementById('label');
 const labelName = label.querySelector('.label-name');
 const labelArea = label.querySelector('.label-area');
 const labelAction = label.querySelector('.label-action');
+const labelSocials = document.getElementById('label-socials');
 const motionButton = document.getElementById('motion');
+
+const SOCIAL_ICONS = {
+  github:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#24292f" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85 0 1.71.11 2.51.33 1.9-1.29 2.74-1.02 2.74-1.02.56 1.38.21 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
+  linkedin:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.4H4.87V19H7.1V9.4ZM6 4.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6ZM19.13 19h-2.22v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48V19h-2.22V9.4h2.13v1.31h.03c.3-.56 1.02-1.16 2.1-1.16 2.25 0 2.66 1.48 2.66 3.4V19Z"/></svg>',
+  resume:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="#2f74d6"/><path fill="#fff" d="M8 7h8v1.4H8V7Zm0 3h8v1.4H8V10Zm0 3h5.5V14.4H8V13Z"/></svg>',
+  cover:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="#e6ad45"/><path fill="#fff" d="M4.2 6.4 12 12.1l7.8-5.7v1.8L12 13.8 4.2 8.2V6.4Z"/></svg>',
+};
 
 function start() {
   const renderer = createRenderer(canvas);
@@ -184,12 +196,30 @@ function start() {
 
   let leaving = false;
   let flight = null;
+  let overLabel = false;
 
   function pick(evenWhileDragging = false) {
     if (leaving || !pointerInside || (dragging && !evenWhileDragging)) return null;
     raycaster.setFromCamera(pointer, camera);
     const found = raycaster.intersectObjects(hits, false)[0];
     return found ? found.object.userData.landmark : null;
+  }
+
+  function fillSocials(items) {
+    labelSocials.replaceChildren();
+    for (const item of items) {
+      const a = document.createElement('a');
+      a.className = 'label-social';
+      a.href = item.href;
+      if (item.download) {
+        a.setAttribute('download', item.download);
+      } else {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.innerHTML = `${SOCIAL_ICONS[item.id] || ''}<span>${item.label}</span>`;
+      labelSocials.append(a);
+    }
   }
 
   function setHovered(lm) {
@@ -200,9 +230,35 @@ function start() {
       labelName.textContent = lm.name;
       labelArea.textContent = lm.area;
       labelAction.textContent = (lm.action || '').replace('Click', coarse ? 'Tap' : 'Click');
+      if (lm.socials) {
+        fillSocials(lm.socials);
+        labelSocials.hidden = false;
+        label.classList.add('has-socials');
+      } else {
+        labelSocials.hidden = true;
+        label.classList.remove('has-socials');
+      }
+    } else {
+      labelSocials.hidden = true;
+      label.classList.remove('has-socials');
+      overLabel = false;
     }
     label.classList.toggle('show', Boolean(lm));
   }
+
+  const labelCard = label.querySelector('.label-card');
+  labelCard.addEventListener('pointerenter', () => {
+    overLabel = true;
+  });
+  labelCard.addEventListener('pointerleave', (event) => {
+    overLabel = false;
+    if (event.relatedTarget === canvas) {
+      pointerInside = true;
+      return;
+    }
+    pointerInside = false;
+    setHovered(null);
+  });
 
   function track(event) {
     const box = canvas.getBoundingClientRect();
@@ -247,6 +303,7 @@ function start() {
     track(event);
     const lm = pick(true);
     if (lm?.href) enter(lm);
+    else if (lm?.socials) setHovered(lm);
     else if (p.touch) setHovered(null);
   }
   canvas.addEventListener('pointerup', release);
@@ -282,7 +339,12 @@ function start() {
     setTimeout(() => leaveTo(lm.href), calm ? 0 : FLIGHT_MS - 950);
   }
   canvas.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') pointerInside = false;
+    if (event.pointerType !== 'mouse') return;
+    if (event.relatedTarget && label.contains(event.relatedTarget)) {
+      overLabel = true;
+      return;
+    }
+    pointerInside = false;
   });
   controls.addEventListener('start', () => {
     dragging = true;
@@ -330,7 +392,9 @@ function start() {
     if (flight) flight(now);
     controls.update();
     // A touch gesture sets dragging immediately, so that must not wipe the monument a finger is on.
-    if (dragging && !press?.touch) setHovered(null);
+    if (overLabel && hovered) {
+      /* Keep the house card open while the pointer is on the socials. */
+    } else if (dragging && !press?.touch) setHovered(null);
     else if (!dragging && pointerInside && canHover) setHovered(pick());
 
     for (const lm of landmarks) {

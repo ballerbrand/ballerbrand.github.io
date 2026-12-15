@@ -12,7 +12,8 @@
 //
 // The real landmarks sit the same way round: Monas to the north, the Selamat Datang
 // roundabout south of it on the main avenue, GBK to the south-west, Dirgantara to the south-east.
-// The ne block has an Indomaret in front of its towers.
+// Puri Indah sits west of Bundaran HI, in Jakarta Barat. The ne block has an Indomaret
+// in front of its towers.
 
 export const HALF = 84; // half the slab width
 export const RING = 76; // centre line of the road that runs around the edge
@@ -71,6 +72,8 @@ export const PLACES = {
   gbk: { x: -44, z: 54 },
   dirgantara: { x: 46, z: 54 },
   indomaret: { x: 58, z: -50 },
+  // West of Bundaran HI, matching Puri Indah in Jakarta Barat.
+  puri: { x: -60, z: -16 },
 };
 
 // The stadium is an oval: every radius is stretched by this much east-west.

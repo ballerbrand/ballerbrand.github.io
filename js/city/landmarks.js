@@ -381,8 +381,256 @@ function dirgantara(material) {
   };
 }
 
+// ---------- Puri Indah house ----------
+// Front view of the real house: asymmetric wing roof, white upper box, dark balcony,
+// slotted black gate, vine wall, royal palm, and the hip-roof neighbour on the right.
+
+const SOCIALS = [
+  { id: 'github', label: 'GitHub', href: 'https://github.com/ballerbrand?tab=repositories' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ivan-widjanarko/' },
+  { id: 'resume', label: 'Resume', href: 'assets/docs/Ivan-Widjanarko-Resume.docx', download: 'Ivan-Widjanarko-Resume.docx' },
+  { id: 'cover', label: 'Cover letter', href: 'assets/docs/Ivan-Widjanarko-Cover-Letter.docx', download: 'Ivan-Widjanarko-Cover-Letter.docx' },
+];
+
+function puriHouse(material) {
+  const B = new Batcher();
+  const S = 0.66;
+  const WOOD = '#b07a4e';
+  const WHITE = '#f6f5f1';
+  const CONC = '#a9a79f';
+  const GLASS = '#9fc4d8';
+  const METAL = '#4d535c';
+  const GREENS = ['#3f8f3a', '#4fa647', '#2f7a34', '#62b858'];
+  let seed = 7;
+  const R = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const green = () => GREENS[Math.floor(R() * 4)];
+  const bb = (x0, x1, y0, y1, z0, z1, c) => {
+    B.box(c, (x1 - x0) * S, (y1 - y0) * S, (z1 - z0) * S, ((x0 + x1) / 2) * S, y0 * S, ((z0 + z1) / 2) * S);
+  };
+  const roofY = (x) => (x < -1.5 ? 10.3 + (x + 5.3) * 0.342 : 11.6 - (x + 1.5) * 0.34);
+  const prism = (pts, z0, z1, c) => {
+    const shape = new THREE.Shape();
+    pts.forEach(([px, py], i) => {
+      const x = px * S;
+      const y = py * S;
+      if (i) shape.lineTo(x, y);
+      else shape.moveTo(x, y);
+    });
+    shape.closePath();
+    const g = new THREE.ExtrudeGeometry(shape, { depth: (z1 - z0) * S, bevelEnabled: false, curveSegments: 1 });
+    B.geo(c, g, new THREE.Matrix4().makeTranslation(0, 0, z0 * S));
+  };
+  const blob = (x, y, z, r, c) => {
+    const g = new THREE.IcosahedronGeometry(r * S, 0);
+    B.geo(
+      c,
+      g,
+      new THREE.Matrix4().compose(
+        new THREE.Vector3(x * S, y * S, z * S),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 3, R() * 3, R() * 3)),
+        new THREE.Vector3(1, 0.75, 1)
+      )
+    );
+  };
+
+  bb(-5.8, 6.4, 0, 0.05, -10, 6.5, '#8e9096');
+  bb(-5.4, 2.8, 0, 0.1, 6.9, 8.7, '#7e8088');
+  bb(-10.4, 9.2, 0, 0.06, 8.9, 10.6, '#4b4f5a');
+  bb(-10.4, 9.2, 0, 0.16, 8.7, 8.9, '#c9c6bd');
+  for (let i = -9.6; i < 8.4; i += 2.4) bb(i, i + 1.2, 0.06, 0.08, 9.9, 10.02, '#e9e9e4');
+  bb(-10.4, -5.4, 0, 0.09, 6.9, 8.7, '#b9b6ad');
+
+  // Left neighbour peek, as in the front view.
+  bb(-11.4, -7.1, 0, 6, -5.5, 3.0, '#eeece6');
+  bb(-11.5, -7.0, 6, 6.22, -5.6, 3.15, '#dcdad2');
+  for (let i = 0; i < 7; i++) bb(-11.1 + i * 0.55, -10.92 + i * 0.55, 1.2, 5.2, 3.0, 3.2, '#ffffff');
+  bb(-11.2, -7.3, 1.3, 5.1, 2.92, 3.0, GLASS);
+  for (let i = 0; i < 5; i++) blob(-10.6 + i * 0.85, 0.5, 5.4, 0.48, green());
+
+  prism(
+    [
+      [-4.8, 0],
+      [3.4, 0],
+      [3.4, roofY(3.4) - 0.4],
+      [-1.5, roofY(-1.5) - 0.4],
+      [-4.8, roofY(-4.8) - 0.4],
+    ],
+    -7,
+    2.5,
+    '#6b6660'
+  );
+  bb(-3.2, 3.4, 2.6, 5, 2.4, 2.7, WHITE);
+  bb(-2.8, 1, 2.85, 4.75, 2.6, 2.78, GLASS);
+  for (let i = 0; i < 7; i++) bb(-2.8, 1, 3 + i * 0.26, 3.04 + i * 0.26, 2.78, 2.8, '#e8eef2');
+  for (let i = 1; i < 4; i++) bb(-2.8 + i * 0.95, -2.76 + i * 0.95, 2.85, 4.75, 2.78, 2.82, '#dfe3e6');
+  bb(-4.3, -3.3, 2.6, 5, 2.3, 2.56, '#2b2523');
+  bb(-4.8, -4.2, 5.4, 9.6, 2.3, 2.58, GLASS);
+  bb(-4.8, 3.4, 0, 2.6, 2.5, 2.56, '#57524d');
+  bb(-4.82, -4.78, 3, 8.6, -5, 0, GLASS);
+
+  bb(-4.2, 2.2, 5.5, 9.25, -1, 3.05, WHITE);
+
+  const ridge = [
+    [-5.3, roofY(-5.3)],
+    [-1.5, roofY(-1.5)],
+    [6.6, roofY(6.6)],
+  ];
+  const slab = (dy, t) =>
+    ridge
+      .concat(
+        ridge
+          .slice()
+          .reverse()
+          .map(([px, py]) => [px, py - t])
+      )
+      .map(([px, py]) => [px, py - dy]);
+  prism(slab(0, 0.3), -7.4, 3.7, '#35302d');
+  prism(
+    slab(0.3, 0.1).map(([px, py]) => [px * 0.985, py]),
+    -7.25,
+    3.55,
+    WOOD
+  );
+  bb(-5.3, -4.8, 0, roofY(-5.3) - 0.1, -7.2, 3.3, '#3d3632');
+  bb(-4.82, -4.78, 5.4, roofY(-4.8) - 0.4, 2.6, 3.3, WOOD);
+
+  bb(-0.4, 3.4, 4.6, 6.4, 2.5, 3.6, METAL);
+  for (let i = 0; i < 10; i++) {
+    const bx = -0.4 + i * 0.38;
+    bb(bx + 0.02, bx + 0.34, 4.7 + (i % 3) * 0.12, 6.3 - (i % 2) * 0.18, 3.6, 3.66 + (i % 2) * 0.05, i % 2 ? '#5b626c' : '#3f454d');
+  }
+  bb(-0.4, 3.4, 4.5, 4.6, 2.5, 3.7, '#2e3238');
+
+  bb(3.4, 5.3, 0, 6.4, -7, 2, CONC);
+  bb(3.4, 5.3, 6.4, 6.9, -7, 2, '#99978f');
+  bb(3.5, 5.2, 6.9, 7, -6.8, 1.8, '#7fbf5a');
+  for (const [px, pz] of [
+    [2.3, 2.2],
+    [4.7, 2.2],
+    [2.3, 3.5],
+    [4.7, 3.5],
+  ]) {
+    bb(px - 0.07, px + 0.07, 6.4, 7.9, pz - 0.07, pz + 0.07, '#2e3238');
+  }
+  for (let i = 0; i < 7; i++) bb(2.2 + i * 0.42, 2.28 + i * 0.42, 7.9, 8, 2.1, 3.6, '#2e3238');
+  bb(2.2, 4.8, 7.86, 7.92, 2.1, 2.2, '#2e3238');
+  bb(2.2, 4.8, 7.86, 7.92, 3.5, 3.6, '#2e3238');
+  bb(4.25, 4.4, 7, 8.3, 0.6, 0.75, '#8a6b4f');
+  for (const [px, py, pz, r] of [
+    [4.3, 8.5, 0.7, 0.6],
+    [3.9, 8.3, 0.3, 0.45],
+    [4.7, 8.4, 1, 0.45],
+    [4.5, 8.8, 0.4, 0.4],
+  ]) {
+    blob(px, py, pz, r, green());
+  }
+  for (let i = 0; i < 8; i++) blob(3.6 + R() * 1.6, 7.15, -6 + R() * 6, 0.3 + R() * 0.2, green());
+  for (let i = 0; i < 16; i++) {
+    const vx = 3.5 + R() * 1.7;
+    const len = 0.9 + R() * 2.6;
+    bb(vx, vx + 0.09, 6.4 - len, 6.5, 1.95 + R() * 0.12, 2.08, green());
+  }
+  for (let i = 0; i < 9; i++) blob(3.5 + i * 0.21, 6.45, 2.05, 0.2, green());
+
+  bb(-8.6, -5.2, 0, 2.4, 6.5, 6.9, CONC);
+  bb(2.6, 6.6, 0, 2.4, 6.5, 6.9, CONC);
+  bb(6.6, 10.2, 0, 2.4, 6.5, 6.9, '#3a3a3d');
+  bb(-6.4, -6.1, 0, 2.2, -7, 6.5, CONC);
+  bb(6.6, 6.9, 0, 2.2, -7, 6.5, CONC);
+  bb(-6.4, 6.9, 0, 2.2, -7.2, -6.9, CONC);
+  bb(3, 6.4, 0, 0.7, 6.9, 7.6, '#9b998f');
+  bb(3.1, 6.3, 0.7, 0.78, 7, 7.5, '#7fbf5a');
+  bb(-6.05, -5.55, 1.7, 1.92, 6.9, 6.94, '#2a2a2a');
+  for (let i = 0; i < 68; i++) blob(-9.2 + R() * 16.4, 2.25 + R() * 0.45, 6.5 + R() * 0.6, 0.28 + R() * 0.25, green());
+  for (let i = 0; i < 26; i++) {
+    const vx = -8.5 + R() * 13.5;
+    const len = 0.3 + R() * 1.1;
+    bb(vx, vx + 0.08, 2.3 - len, 2.4, 6.9, 6.96, green());
+  }
+  for (let i = 0; i < 10; i++) blob(-8 + R() * 13, 2.5 + R() * 0.3, 6.95 + R() * 0.2, 0.08, '#ffffff');
+
+  for (let i = 0; i < 9; i++) {
+    const gx = -5.2 + i * 0.867;
+    const h = i % 3 === 1 ? 1.05 : 2.3;
+    bb(gx + 0.03, gx + 0.84, 0.05, h, 6.6, 6.72, '#1d1f26');
+    if (h < 2) bb(gx + 0.03, gx + 0.84, h + 0.75, 2.3, 6.6, 6.72, '#1d1f26');
+    if (i % 3 === 1) {
+      bb(gx + 0.03, gx + 0.3, h, h + 0.75, 6.6, 6.72, '#1d1f26');
+      bb(gx + 0.55, gx + 0.84, h, h + 0.75, 6.6, 6.72, '#1d1f26');
+    }
+  }
+  bb(-5.2, 2.6, 2.3, 2.42, 6.58, 6.74, '#15161b');
+
+  B.cyl('#9a9588', 0.26 * S, 0.42 * S, 10.5 * S, 8, 5.2 * S, 0, 7.9 * S);
+  B.cyl('#6fae54', 0.2 * S, 0.3 * S, 1.6 * S, 8, 5.2 * S, 10.5 * S, 7.9 * S);
+  const palm = new THREE.Vector3(5.2 * S, 11.9 * S, 7.9 * S);
+  for (let i = 0; i < 11; i++) {
+    const yaw = (i / 11) * Math.PI * 2 + 0.2;
+    const tilt = 0.35 - (i % 3) * 0.25;
+    const q1 = new THREE.Quaternion()
+      .setFromEuler(new THREE.Euler(0, yaw, 0))
+      .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, tilt)));
+    const p1 = new THREE.Vector3(1.1 * S, 0, 0).applyQuaternion(q1).add(palm);
+    B.geo(GREENS[i % 4], new THREE.BoxGeometry(2.2 * S, 0.07 * S, 0.55 * S), new THREE.Matrix4().compose(p1, q1, new THREE.Vector3(1, 1, 1)));
+    const q2 = q1.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.75)));
+    const hinge = new THREE.Vector3(2.2 * S, 0, 0).applyQuaternion(q1).add(palm);
+    const p2 = new THREE.Vector3(1 * S, 0, 0).applyQuaternion(q2).add(hinge);
+    B.geo(GREENS[(i + 1) % 4], new THREE.BoxGeometry(2 * S, 0.06 * S, 0.42 * S), new THREE.Matrix4().compose(p2, q2, new THREE.Vector3(1, 1, 1)));
+  }
+  bb(3, 6.5, 0.1, 0.14, 7.6, 8.7, '#8cc763');
+  B.sphere('#18181b', 0.38 * S, 5.95 * S, 0.42 * S, 8.25 * S, { sy: 1.2 });
+
+  B.cyl('#55504a', 0.11 * S, 0.14 * S, 8.2 * S, 6, 8.6 * S, 0, 8.2 * S);
+  bb(8.0, 9.2, 7.3, 7.42, 8.14, 8.26, '#55504a');
+  for (const [hy, hz] of [
+    [7.4, 8.05],
+    [7.4, 8.35],
+    [6.6, 8.2],
+    [5.9, 8.2],
+  ]) {
+    B.seg('#22242a', [-10.2 * S, hy * S, hz * S], [8.6 * S, hy * S, hz * S], 0.035 * S);
+  }
+
+  bb(7.6, 11.4, 0, 3.3, -5.2, 2.4, '#8b5e45');
+  const hip = new THREE.ConeGeometry(4.2 * S, 2.4 * S, 4);
+  hip.rotateY(Math.PI / 4);
+  B.geo(
+    '#5d6068',
+    hip,
+    new THREE.Matrix4().compose(
+      new THREE.Vector3(9.5 * S, 4.5 * S, -1.4 * S),
+      new THREE.Quaternion(),
+      new THREE.Vector3(0.92, 1, 1.45)
+    )
+  );
+  B.cyl('#7b5b43', 0.2 * S, 0.28 * S, 3.2 * S, 6, 9.8 * S, 0, 4.4 * S);
+  blob(9.8, 4.0, 4.4, 1.35, green());
+  blob(9.1, 3.5, 4.7, 0.95, green());
+  blob(10.5, 3.7, 4.1, 1.05, green());
+
+  const group = new THREE.Group();
+  group.add(B.build(material));
+  const { x, z } = PLACES.puri;
+  group.position.set(x, Y.lawn + 0.12, z);
+  // Turn the front-left three-quarter (gable, gate, palm) toward the default city camera.
+  group.rotation.y = 0.82;
+
+  return {
+    id: 'puri',
+    name: 'Home',
+    area: 'Puri Indah · Jakarta Barat',
+    socials: SOCIALS,
+    group,
+    hits: [hitBox(20, 12, 20, x, 0, z)],
+    anchor: new THREE.Vector3(x, 9.4, z),
+  };
+}
+
 /** `fountain: false` leaves the Selamat Datang pool still, for when it sits behind a page. */
 export function buildLandmarks({ fountain = true } = {}) {
   const material = matte({ vertexColors: true });
-  return [monas(material), selamatDatang(material, fountain), gbk(material), dirgantara(material)];
+  return [monas(material), selamatDatang(material, fountain), gbk(material), dirgantara(material), puriHouse(material)];
 }

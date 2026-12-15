@@ -190,6 +190,62 @@ body.explored .hud-hint {
   display: none;
 }
 
+#label.show.has-socials .label-card {
+  pointer-events: auto;
+}
+
+.label-socials {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.label-socials[hidden] {
+  display: none;
+}
+
+.label-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 64px;
+  width: 64px;
+  min-width: 0;
+  padding: 8px 2px 6px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  color: #26374a;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.label-social span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.label-social:hover {
+  background: #eef4fb;
+}
+
+.label-social:focus-visible {
+  outline: 2px solid #2f74d6;
+  outline-offset: 1px;
+}
+
+.label-social svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
 /* ----- loading and fallback messages ----- */
 
 .notice {
